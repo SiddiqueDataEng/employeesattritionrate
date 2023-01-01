@@ -1,0 +1,101 @@
+employee_id,name,age,gender,city,department,designation,experience_years,salary_pkr,performance_rating,training_completion,work_life_balance,manager_rating,promotion_last_2_years,education_level,marital_status,dependents,commute_time,overtime_hours,job_satisfaction,attrition
+1,Muhammad Ahmed,28,Male,Karachi,IT,Senior Developer,3.5,85000,4.2,85,3.8,4.1,1,Masters,Married,2,45,15,4.0,Stay
+2,Fatima Khan,25,Female,Lahore,Finance,Junior Analyst,1.8,55000,3.9,92,4.2,3.8,0,Bachelors,Single,0,30,8,3.7,Stay
+3,Ali Hassan,32,Male,Islamabad,Operations,Team Lead,5.2,95000,4.5,88,3.5,4.3,1,Masters,Married,3,60,20,3.9,Stay
+4,Ayesha Malik,29,Female,Karachi,HR,HR Manager,4.1,78000,4.0,95,4.0,4.2,1,Masters,Married,1,35,12,4.1,Stay
+5,Hassan Ali,26,Male,Lahore,Sales,Sales Executive,2.3,62000,3.6,75,3.2,3.5,0,Bachelors,Single,0,40,25,3.2,Left
+6,Zainab Ahmed,31,Female,Islamabad,Marketing,Marketing Manager,4.8,89000,4.3,90,3.9,4.0,1,Masters,Married,2,50,18,4.2,Stay
+7,Omar Farooq,27,Male,Karachi,IT,Software Engineer,2.9,72000,3.8,82,3.6,3.9,0,Bachelors,Single,0,55,22,3.5,Left
+8,Sana Iqbal,24,Female,Lahore,Finance,Financial Analyst,1.5,48000,4.1,88,4.1,4.0,0,Bachelders,Single,0,25,10,3.8,Stay
+9,Usman Sheikh,35,Male,Karachi,Operations,Operations Manager,7.2,110000,4.4,85,3.4,4.1,1,Masters,Married,4,70,25,3.8,Stay
+10,Rabia Noor,28,Female,Islamabad,HR,HR Specialist,3.2,65000,3.9,93,4.3,3.7,0,Masters,Married,1,40,15,4.0,Stay
+11,Bilal Ahmad,30,Male,Lahore,Sales,Senior Sales Rep,4.5,75000,3.7,78,3.1,3.6,0,Bachelors,Married,2,45,30,3.1,Left
+12,Nadia Hussain,26,Female,Karachi,Marketing,Digital Marketer,2.1,58000,4.0,87,3.8,3.9,0,Bachelors,Single,0,35,16,3.6,Stay
+13,Tariq Mahmood,33,Male,Islamabad,IT,Senior Architect,6.1,125000,4.6,91,3.7,4.4,1,Masters,Married,3,65,28,4.1,Stay
+14,Samina Khatoon,29,Female,Lahore,Finance,Senior Analyst,3.8,68000,4.2,89,4.0,4.1,1,Masters,Married,2,42,14,3.9,Stay
+15,Shahid Afridi,31,Male,Karachi,Operations,Process Manager,5.0,92000,4.1,83,3.3,3.8,0,Bachelors,Married,3,58,24,3.4,Left
+16,Kiran Malik,25,Female,Islamabad,HR,Recruiter,1.9,52000,3.8,90,4.2,3.6,0,Bachelors,Single,0,30,12,3.7,Stay
+17,Imran Khan,28,Male,Lahore,Sales,Account Manager,3.4,70000,3.9,80,3.5,3.7,0,Bachelors,Married,1,48,26,3.3,Left
+18,Farah Naz,27,Female,Karachi,Marketing,Content Manager,2.8,63000,4.1,86,3.9,4.0,0,Masters,Single,0,38,17,3.8,Stay
+19,Adnan Siddiqui,34,Male,Islamabad,IT,DevOps Engineer,5.8,98000,4.3,88,3.6,4.2,1,Masters,Married,2,62,23,3.9,Stay
+20,Mehreen Shah,26,Female,Lahore,Finance,Budget Analyst,2.2,56000,3.7,85,4.1,3.8,0,Bachelors,Single,0,33,11,3.6,Stay
+21,Waseem Abbas,32,Male,Karachi,Operations,Quality Manager,4.9,87000,4.0,84,3.2,3.9,0,Masters,Married,3,55,22,3.5,Left
+22,Saima Riaz,30,Female,Islamabad,HR,Training Manager,4.2,76000,4.2,94,4.0,4.1,1,Masters,Married,2,45,16,4.0,Stay
+23,Kashif Mehmood,29,Male,Lahore,Sales,Regional Manager,3.9,82000,4.1,79,3.4,3.8,1,Bachelors,Married,2,50,28,3.6,Stay
+24,Rubina Ashraf,28,Female,Karachi,Marketing,Brand Manager,3.1,71000,4.0,88,3.8,3.9,0,Masters,Married,1,41,18,3.7,Stay
+25,Naveed Akram,35,Male,Islamabad,IT,Technical Lead,6.8,115000,4.5,90,3.5,4.3,1,Masters,Married,4,68,26,4.0,Stay
+26,Shazia Parveen,27,Female,Lahore,Finance,Tax Specialist,2.9,61000,3.9,87,4.2,3.7,0,Masters,Single,0,36,13,3.8,Stay
+27,Rizwan Ahmed,31,Male,Karachi,Operations,Logistics Manager,4.7,89000,3.8,82,3.1,3.6,0,Bachelors,Married,3,57,25,3.3,Left
+28,Asma Batool,25,Female,Islamabad,HR,Compensation Analyst,1.7,54000,4.1,91,4.3,4.0,0,Masters,Single,0,28,10,3.9,Stay
+29,Faisal Raza,33,Male,Lahore,Sales,Sales Director,6.2,135000,4.4,81,3.3,4.2,1,Masters,Married,3,72,32,3.8,Stay
+30,Hina Jamil,29,Female,Karachi,Marketing,Social Media Manager,3.6,66000,4.0,89,3.9,3.8,0,Bachelors,Married,1,43,19,3.7,Stay
+31,Salman Butt,30,Male,Islamabad,IT,Database Admin,4.3,81000,3.9,86,3.7,3.9,0,Bachelors,Married,2,52,21,3.6,Stay
+32,Nasreen Akhtar,32,Female,Lahore,Finance,Controller,5.1,96000,4.3,88,3.8,4.1,1,Masters,Married,2,47,17,4.0,Stay
+33,Kamran Akmal,28,Male,Karachi,Operations,Supply Chain Analyst,3.3,69000,3.7,83,3.4,3.7,0,Bachelors,Single,0,46,23,3.4,Left
+34,Fouzia Malik,26,Female,Islamabad,HR,Employee Relations,2.4,59000,4.0,92,4.1,3.9,0,Masters,Single,0,34,14,3.8,Stay
+35,Aamir Sohail,34,Male,Lahore,Sales,Key Account Manager,5.6,91000,4.2,78,3.2,3.9,1,Bachelors,Married,3,59,29,3.5,Stay
+36,Shahnaz Begum,31,Female,Karachi,Marketing,Product Manager,4.4,84000,4.1,87,3.7,4.0,1,Masters,Married,2,49,20,3.8,Stay
+37,Junaid Miandad,29,Male,Islamabad,IT,Security Analyst,3.7,77000,4.0,89,3.6,4.1,0,Masters,Single,0,44,18,3.7,Stay
+38,Tahira Siddiqui,27,Female,Lahore,Finance,Investment Analyst,2.6,64000,4.2,90,4.0,4.0,0,Masters,Single,0,37,12,3.9,Stay
+39,Mushtaq Ahmed,36,Male,Karachi,Operations,Plant Manager,7.8,128000,4.3,84,3.1,4.2,1,Masters,Married,4,75,27,3.7,Stay
+40,Bushra Ansari,28,Female,Islamabad,HR,HRIS Specialist,3.0,67000,3.9,93,4.2,3.8,0,Masters,Married,1,39,15,3.8,Stay
+41,Shoaib Malik,32,Male,Lahore,Sales,Business Development,4.8,86000,3.8,77,3.3,3.7,0,Bachelors,Married,2,53,31,3.2,Left
+42,Riffat Sultana,30,Female,Karachi,Marketing,Communications Manager,4.1,79000,4.1,88,3.8,3.9,1,Masters,Married,2,45,19,3.8,Stay
+43,Waqar Younis,33,Male,Islamabad,IT,Cloud Architect,5.9,108000,4.4,91,3.5,4.3,1,Masters,Married,3,64,24,4.0,Stay
+44,Samreen Khan,26,Female,Lahore,Finance,Credit Analyst,2.1,57000,3.8,86,4.1,3.7,0,Bachelors,Single,0,32,11,3.6,Stay
+45,Rashid Latif,31,Male,Karachi,Operations,Maintenance Manager,4.6,88000,3.9,81,3.2,3.8,0,Bachelors,Married,3,56,26,3.4,Left
+46,Shagufta Ejaz,29,Female,Islamabad,HR,Learning & Development,3.5,72000,4.2,95,4.0,4.1,1,Masters,Married,1,42,16,4.0,Stay
+47,Inzamam Haq,35,Male,Lahore,Sales,Channel Manager,6.4,99000,4.0,79,3.1,3.8,1,Bachelors,Married,4,61,30,3.6,Stay
+48,Nighat Chaudhry,28,Female,Karachi,Marketing,Event Manager,3.2,68000,3.9,87,3.9,3.8,0,Bachelors,Married,1,40,18,3.7,Stay
+49,Azhar Mahmood,30,Male,Islamabad,IT,Systems Analyst,4.0,83000,4.1,88,3.7,4.0,0,Masters,Married,2,48,20,3.8,Stay
+50,Rubab Hashmi,27,Female,Lahore,Finance,Treasury Analyst,2.8,62000,4.0,89,4.2,3.9,0,Masters,Single,0,35,13,3.8,Stay
+51,Misbah Haq,34,Male,Karachi,Operations,Production Manager,5.7,94000,4.2,83,3.0,4.0,1,Bachelors,Married,3,58,28,3.5,Stay
+52,Shaista Lodhi,31,Female,Islamabad,HR,Talent Acquisition,4.3,75000,4.1,92,4.1,4.0,1,Masters,Married,2,44,17,3.9,Stay
+53,Younis Khan,32,Male,Lahore,Sales,Territory Manager,5.0,87000,3.7,76,3.2,3.6,0,Bachelors,Married,3,54,32,3.1,Left
+54,Faiza Saleem,26,Female,Karachi,Marketing,Research Analyst,2.3,60000,4.0,88,4.0,3.9,0,Masters,Single,0,36,16,3.7,Stay
+55,Danish Kaneria,29,Male,Islamabad,IT,Network Engineer,3.8,78000,3.9,87,3.6,3.9,0,Bachelors,Single,0,46,19,3.6,Stay
+56,Saira Naseem,28,Female,Lahore,Finance,Audit Manager,3.4,73000,4.2,90,3.9,4.1,1,Masters,Married,1,41,15,3.9,Stay
+57,Abdul Razzaq,33,Male,Karachi,Operations,Warehouse Manager,5.2,90000,3.8,82,3.1,3.7,0,Bachelors,Married,3,57,27,3.3,Left
+58,Nusrat Fateh,30,Female,Islamabad,HR,Benefits Administrator,4.1,70000,4.0,93,4.2,3.8,0,Masters,Married,2,43,14,3.8,Stay
+59,Saeed Ajmal,35,Male,Lahore,Sales,National Sales Manager,6.9,118000,4.3,80,3.2,4.1,1,Masters,Married,4,66,33,3.7,Stay
+60,Mahira Khan,27,Female,Karachi,Marketing,Creative Director,2.9,74000,4.1,89,3.8,4.0,0,Masters,Single,0,38,17,3.8,Stay
+61,Shaheen Afridi,25,Male,Islamabad,IT,Junior Developer,1.6,51000,3.8,85,3.9,3.7,0,Bachelors,Single,0,29,14,3.5,Stay
+62,Qurat Haq,29,Female,Lahore,Finance,Risk Analyst,3.6,71000,4.1,88,4.0,4.0,0,Masters,Married,1,40,16,3.9,Stay
+63,Mohammad Amir,31,Male,Karachi,Operations,Procurement Manager,4.5,85000,3.9,81,3.3,3.8,0,Bachelors,Married,2,52,25,3.4,Left
+64,Saba Qamar,28,Female,Islamabad,HR,Organizational Development,3.1,69000,4.2,94,4.1,4.1,1,Masters,Single,0,39,15,4.0,Stay
+65,Babar Azam,26,Male,Lahore,Sales,Inside Sales Rep,2.2,58000,3.9,78,3.4,3.6,0,Bachelors,Single,0,37,24,3.3,Left
+66,Ayeza Khan,25,Female,Karachi,Marketing,Marketing Coordinator,1.8,55000,3.8,87,4.0,3.7,0,Bachelors,Single,0,33,15,3.6,Stay
+67,Fakhar Zaman,28,Male,Islamabad,IT,QA Engineer,3.3,72000,4.0,86,3.7,3.9,0,Bachelors,Married,1,45,18,3.7,Stay
+68,Mehwish Hayat,30,Female,Lahore,Finance,Financial Planning,4.0,76000,4.1,89,3.9,4.0,1,Masters,Married,2,42,16,3.8,Stay
+69,Hasan Ali,27,Male,Karachi,Operations,Inventory Manager,2.7,65000,3.7,83,3.2,3.6,0,Bachelors,Single,0,44,23,3.3,Left
+70,Iqra Aziz,24,Female,Islamabad,HR,HR Coordinator,1.4,49000,3.9,91,4.3,3.8,0,Bachelors,Single,0,26,12,3.7,Stay
+71,Sarfraz Ahmed,32,Male,Lahore,Sales,Export Manager,4.9,92000,4.0,77,3.1,3.9,1,Bachelors,Married,3,55,29,3.5,Stay
+72,Sajal Aly,26,Female,Karachi,Marketing,Public Relations,2.4,61000,4.0,88,3.9,3.8,0,Masters,Single,0,35,17,3.7,Stay
+73,Shadab Khan,25,Male,Islamabad,IT,Mobile Developer,1.9,56000,3.8,84,3.8,3.7,0,Bachelors,Single,0,31,16,3.5,Stay
+74,Nimra Khan,27,Female,Lahore,Finance,Cost Accountant,2.6,63000,4.0,87,4.1,3.9,0,Masters,Single,0,36,14,3.8,Stay
+75,Wahab Riaz,29,Male,Karachi,Operations,Safety Manager,3.9,80000,4.1,84,3.3,4.0,0,Masters,Married,2,49,22,3.6,Stay
+76,Urwa Hocane,28,Female,Islamabad,HR,Employee Engagement,3.2,68000,4.2,93,4.2,4.0,1,Masters,Married,1,41,15,3.9,Stay
+77,Imam Haq,24,Male,Lahore,Sales,Sales Trainee,1.2,45000,3.6,75,3.5,3.4,0,Bachelors,Single,0,28,20,3.2,Left
+78,Mawra Hocane,25,Female,Karachi,Marketing,Graphic Designer,1.7,53000,3.9,86,4.0,3.7,0,Bachelors,Single,0,32,14,3.6,Stay
+79,Asif Ali,33,Male,Islamabad,IT,Project Manager,5.4,102000,4.3,89,3.4,4.2,1,Masters,Married,3,63,25,3.9,Stay
+80,Sanam Saeed,29,Female,Lahore,Finance,Portfolio Manager,3.7,77000,4.2,90,3.8,4.1,1,Masters,Married,1,43,17,4.0,Stay
+81,Imad Wasim,30,Male,Karachi,Operations,Distribution Manager,4.2,84000,3.8,82,3.1,3.7,0,Bachelors,Married,2,51,26,3.3,Left
+82,Humaima Malik,31,Female,Islamabad,HR,Diversity & Inclusion,4.4,78000,4.1,94,4.0,4.0,1,Masters,Married,2,46,16,3.9,Stay
+83,Mohammad Hafeez,34,Male,Lahore,Sales,Strategic Accounts,5.8,105000,4.2,79,3.2,4.0,1,Masters,Married,3,62,31,3.6,Stay
+84,Armeena Khan,27,Female,Karachi,Marketing,Influencer Manager,2.8,66000,4.0,88,3.9,3.8,0,Bachelors,Single,0,38,18,3.7,Stay
+85,Haris Sohail,26,Male,Islamabad,IT,Frontend Developer,2.1,59000,3.9,85,3.8,3.8,0,Bachelors,Single,0,34,17,3.6,Stay
+86,Zara Noor,28,Female,Lahore,Finance,Compliance Officer,3.3,70000,4.1,89,4.0,4.0,0,Masters,Married,1,40,15,3.8,Stay
+87,Faheem Ashraf,29,Male,Karachi,Operations,Facilities Manager,3.8,75000,3.9,83,3.2,3.8,0,Bachelors,Married,2,47,24,3.4,Left
+88,Kubra Khan,26,Female,Islamabad,HR,Performance Management,2.3,62000,4.0,92,4.1,3.9,0,Masters,Single,0,35,13,3.8,Stay
+89,Shan Masood,31,Male,Lahore,Sales,Corporate Sales,4.6,89000,4.0,78,3.3,3.8,0,Bachelors,Married,2,53,28,3.4,Stay
+90,Aiman Khan,24,Female,Karachi,Marketing,Content Writer,1.5,50000,3.8,87,4.1,3.6,0,Bachelors,Single,0,30,13,3.6,Stay
+91,Abid Ali,32,Male,Islamabad,IT,Backend Developer,4.7,88000,4.1,87,3.6,4.0,0,Masters,Married,2,50,21,3.8,Stay
+92,Maheen Siddiqui,30,Female,Lahore,Finance,Treasury Manager,4.1,82000,4.2,88,3.9,4.1,1,Masters,Married,2,44,18,3.9,Stay
+93,Umar Akmal,28,Male,Karachi,Operations,Quality Assurance,3.4,71000,3.7,84,3.3,3.7,0,Bachelors,Single,0,46,25,3.3,Left
+94,Sonya Hussyn,27,Female,Islamabad,HR,Recruitment Specialist,2.7,64000,4.0,91,4.2,3.8,0,Masters,Single,0,37,14,3.7,Stay
+95,Azam Khan,33,Male,Lahore,Sales,Field Sales Manager,5.1,93000,3.9,76,3.1,3.7,1,Bachelors,Married,3,56,30,3.4,Stay
+96,Neelam Muneer,25,Female,Karachi,Marketing,SEO Specialist,1.9,54000,3.9,86,4.0,3.7,0,Bachelors,Single,0,33,15,3.6,Stay
+97,Kamran Ghulam,27,Male,Islamabad,IT,Data Analyst,2.5,67000,4.0,88,3.7,3.9,0,Masters,Single,0,39,19,3.7,Stay
+98,Hania Aamir,23,Female,Lahore,Finance,Junior Accountant,1.1,46000,3.7,85,4.2,3.6,0,Bachelors,Single,0,27,10,3.5,Stay
+99,Naseem Shah,22,Male,Karachi,Operations,Operations Trainee,0.8,42000,3.6,82,3.8,3.5,0,Bachelors,Single,0,35,18,3.3,Left
+100,Kinza Hashmi,26,Female,Islamabad,HR,HR Assistant,2.0,52000,3.8,90,4.1,3.7,0,Bachelors,Single,0,32,12,3.6,Stay

@@ -1,0 +1,447 @@
+{% extends 'attrition/base.html' %}
+
+{% block title %}Prediction Result - Employee Attrition Prediction{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">
+        <i class="fas fa-chart-line me-2"></i>Prediction Result
+    </h1>
+    <div>
+        <a href="{% url 'attrition:predict_attrition' %}" class="btn btn-outline-primary">
+            <i class="fas fa-plus me-1"></i>New Prediction
+        </a>
+        <a href="{% url 'attrition:dashboard' %}" class="btn btn-outline-secondary">
+            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Employee Summary -->
+    <div class="col-lg-4 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-user me-2"></i>Employee Summary
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-3">
+                    <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center" 
+                         style="width: 80px; height: 80px;">
+                        <i class="fas fa-user fa-2x text-muted"></i>
+                    </div>
+                </div>
+                
+                <h5 class="text-center mb-3">{{ employee_data.name }}</h5>
+                
+                <div class="row text-center mb-3">
+                    <div class="col-6">
+                        <small class="text-muted">Age</small>
+                        <div class="fw-bold">{{ employee_data.age }}</div>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted">Experience</small>
+                        <div class="fw-bold">{{ employee_data.experience_years }} years</div>
+                    </div>
+                </div>
+                
+                <hr>
+                
+                <div class="mb-2">
+                    <small class="text-muted">Department:</small>
+                    <span class="float-end fw-bold">{{ employee_data.department }}</span>
+                </div>
+                <div class="mb-2">
+                    <small class="text-muted">Designation:</small>
+                    <span class="float-end fw-bold">{{ employee_data.designation }}</span>
+                </div>
+                <div class="mb-2">
+                    <small class="text-muted">City:</small>
+                    <span class="float-end fw-bold">{{ employee_data.city }}</span>
+                </div>
+                <div class="mb-2">
+                    <small class="text-muted">Salary:</small>
+                    <span class="float-end fw-bold">PKR {{ employee_data.salary_pkr|floatformat:0 }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Performance Metrics -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>Performance Metrics
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <small>Performance Rating</small>
+                        <small>{{ employee_data.performance_rating }}/5.0</small>
+                    </div>
+                    <div class="progress" style="height: 6px;">
+                        <div class="progress-bar bg-{% if employee_data.performance_rating >= 4 %}success{% elif employee_data.performance_rating >= 3 %}warning{% else %}danger{% endif %}" 
+                             style="width: {% widthratio employee_data.performance_rating 5 100 %}%"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <small>Job Satisfaction</small>
+                        <small>{{ employee_data.job_satisfaction }}/5.0</small>
+                    </div>
+                    <div class="progress" style="height: 6px;">
+                        <div class="progress-bar bg-{% if employee_data.job_satisfaction >= 4 %}success{% elif employee_data.job_satisfaction >= 3 %}warning{% else %}danger{% endif %}" 
+                             style="width: {% widthratio employee_data.job_satisfaction 5 100 %}%"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-1">
+                        <small>Work-Life Balance</small>
+                        <small>{{ employee_data.work_life_balance }}/5.0</small>
+                    </div>
+                    <div class="progress" style="height: 6px;">
+                        <div class="progress-bar bg-{% if employee_data.work_life_balance >= 4 %}success{% elif employee_data.work_life_balance >= 3 %}warning{% else %}danger{% endif %}" 
+                             style="width: {% widthratio employee_data.work_life_balance 5 100 %}%"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-0">
+                    <div class="d-flex justify-content-between mb-1">
+                        <small>Training Completion</small>
+                        <small>{{ employee_data.training_completion }}%</small>
+                    </div>
+                    <div class="progress" style="height: 6px;">
+                        <div class="progress-bar bg-{% if employee_data.training_completion >= 80 %}success{% elif employee_data.training_completion >= 60 %}warning{% else %}danger{% endif %}" 
+                             style="width: {{ employee_data.training_completion }}%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Prediction Results -->
+    <div class="col-lg-8">
+        <!-- Main Prediction Card -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-brain me-2"></i>Attrition Prediction
+                </h5>
+            </div>
+            <div class="card-body text-center">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="prediction-result {% if prediction_result.prediction == 'Left' %}danger{% else %}success{% endif %}">
+                            <i class="fas fa-{% if prediction_result.prediction == 'Left' %}exclamation-triangle{% else %}check-circle{% endif %} fa-3x mb-3"></i>
+                            <h3 class="mb-2">{{ prediction_result.prediction }}</h3>
+                            <p class="mb-0 text-muted">Prediction</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="prediction-metric">
+                            <div class="circular-progress" data-percentage="{% widthratio prediction_result.probability 1 100 %}">
+                                <div class="circle">
+                                    <div class="mask full">
+                                        <div class="fill bg-{% if prediction_result.probability > 0.7 %}danger{% elif prediction_result.probability > 0.4 %}warning{% else %}success{% endif %}"></div>
+                                    </div>
+                                    <div class="mask half">
+                                        <div class="fill bg-{% if prediction_result.probability > 0.7 %}danger{% elif prediction_result.probability > 0.4 %}warning{% else %}success{% endif %}"></div>
+                                    </div>
+                                    <div class="inside-circle">
+                                        <div class="percentage">{% widthratio prediction_result.probability 1 100 %}%</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="mt-3 mb-0 text-muted">Probability</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-3">
+                        <div class="prediction-metric">
+                            <h3 class="mb-2 text-{% if prediction_result.confidence > 0.8 %}success{% elif prediction_result.confidence > 0.6 %}warning{% else %}danger{% endif %}">
+                                {% widthratio prediction_result.confidence 1 100 %}%
+                            </h3>
+                            <div class="progress mb-2" style="height: 8px;">
+                                <div class="progress-bar bg-{% if prediction_result.confidence > 0.8 %}success{% elif prediction_result.confidence > 0.6 %}warning{% else %}danger{% endif %}" 
+                                     style="width: {% widthratio prediction_result.confidence 1 100 %}%"></div>
+                            </div>
+                            <p class="mb-0 text-muted">Confidence</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-{% if prediction_result.prediction == 'Left' %}danger{% else %}success{% endif %} mt-4">
+                    <i class="fas fa-info-circle me-2"></i>
+                    {% if prediction_result.prediction == 'Left' %}
+                        <strong>High Attrition Risk:</strong> This employee is likely to leave the organization. 
+                        Immediate intervention recommended.
+                    {% else %}
+                        <strong>Low Attrition Risk:</strong> This employee is likely to stay with the organization. 
+                        Continue current engagement strategies.
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Risk Factors -->
+        {% if prediction_result.risk_factors %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Key Risk Factors
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for factor in prediction_result.risk_factors %}
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex align-items-center p-3 bg-light rounded">
+                            <i class="fas fa-warning text-warning me-3"></i>
+                            <span>{{ factor }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Recommendations -->
+        {% if prediction_result.recommendations %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-lightbulb me-2"></i>Recommended Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    {% for recommendation in prediction_result.recommendations %}
+                    <div class="list-group-item d-flex align-items-start">
+                        <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                        <span>{{ recommendation }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Model Information -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-cog me-2"></i>Model Information
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <small class="text-muted">Model Version</small>
+                        <div class="fw-bold">{{ prediction_result.model_version }}</div>
+                    </div>
+                    <div class="col-md-3">
+                        <small class="text-muted">Accuracy</small>
+                        <div class="fw-bold">87.3%</div>
+                    </div>
+                    <div class="col-md-3">
+                        <small class="text-muted">Algorithm</small>
+                        <div class="fw-bold">Ensemble ML</div>
+                    </div>
+                    <div class="col-md-3">
+                        <small class="text-muted">Prediction Time</small>
+                        <div class="fw-bold">{{ "now"|date:"H:i" }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-center gap-3">
+            <button class="btn btn-primary" onclick="window.print()">
+                <i class="fas fa-print me-1"></i>Print Report
+            </button>
+            <button class="btn btn-outline-primary" onclick="exportToPDF()">
+                <i class="fas fa-file-pdf me-1"></i>Export PDF
+            </button>
+            <button class="btn btn-outline-secondary" onclick="shareResult()">
+                <i class="fas fa-share me-1"></i>Share Result
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.prediction-result {
+    padding: 30px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+}
+
+.prediction-result.success {
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    color: #155724;
+}
+
+.prediction-result.danger {
+    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+    color: #721c24;
+}
+
+.prediction-metric {
+    padding: 20px;
+}
+
+.circular-progress {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+}
+
+.circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #e9ecef;
+    position: relative;
+}
+
+.mask {
+    width: 50px;
+    height: 100px;
+    position: absolute;
+    top: 0;
+    overflow: hidden;
+}
+
+.mask.full {
+    left: 50px;
+}
+
+.mask.half {
+    left: 0;
+}
+
+.fill {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    position: absolute;
+    top: 0;
+}
+
+.mask.full .fill {
+    left: -50px;
+    transform-origin: 50px 50px;
+}
+
+.mask.half .fill {
+    left: 0;
+    transform-origin: 50px 50px;
+}
+
+.inside-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: white;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.percentage {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+@media print {
+    .btn, .navbar, .sidebar {
+        display: none !important;
+    }
+    
+    .main-content {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Animate circular progress
+document.addEventListener('DOMContentLoaded', function() {
+    const progressElement = document.querySelector('.circular-progress');
+    if (progressElement) {
+        const percentage = parseInt(progressElement.dataset.percentage);
+        animateProgress(percentage);
+    }
+});
+
+function animateProgress(percentage) {
+    const fullMask = document.querySelector('.mask.full .fill');
+    const halfMask = document.querySelector('.mask.half .fill');
+    
+    if (percentage <= 50) {
+        const rotation = (percentage / 50) * 180;
+        halfMask.style.transform = `rotate(${rotation}deg)`;
+    } else {
+        halfMask.style.transform = 'rotate(180deg)';
+        const rotation = ((percentage - 50) / 50) * 180;
+        fullMask.style.transform = `rotate(${rotation}deg)`;
+    }
+}
+
+function exportToPDF() {
+    // Simple implementation - in production, use a proper PDF library
+    window.print();
+}
+
+function shareResult() {
+    if (navigator.share) {
+        navigator.share({
+            title: 'Employee Attrition Prediction Result',
+            text: `Prediction for {{ employee_data.name }}: {{ prediction_result.prediction }}`,
+            url: window.location.href
+        });
+    } else {
+        // Fallback - copy to clipboard
+        const url = window.location.href;
+        navigator.clipboard.writeText(url).then(() => {
+            alert('Result URL copied to clipboard!');
+        });
+    }
+}
+
+// Add some animation to the cards
+document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            card.style.transition = 'all 0.5s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, index * 100);
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,285 @@
+{% extends 'attrition/base.html' %}
+
+{% block title %}{{ employee.name }} - Employee Details{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">
+        <i class="fas fa-user me-2"></i>{{ employee.name }}
+    </h1>
+    <div>
+        <a href="{% url 'attrition:employee_list' %}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-1"></i>Back to List
+        </a>
+        <a href="{% url 'attrition:predict_attrition' %}?employee_id={{ employee.employee_id }}" class="btn btn-primary">
+            <i class="fas fa-brain me-1"></i>Predict Attrition
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Employee Profile -->
+    <div class="col-lg-4 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-id-card me-2"></i>Profile
+                </h5>
+            </div>
+            <div class="card-body text-center">
+                <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                     style="width: 100px; height: 100px;">
+                    <i class="fas fa-user fa-3x text-muted"></i>
+                </div>
+                
+                <h4 class="mb-1">{{ employee.name }}</h4>
+                <p class="text-muted mb-3">{{ employee.designation }}</p>
+                
+                <div class="row text-center mb-3">
+                    <div class="col-4">
+                        <small class="text-muted">Age</small>
+                        <div class="fw-bold">{{ employee.age }}</div>
+                    </div>
+                    <div class="col-4">
+                        <small class="text-muted">Experience</small>
+                        <div class="fw-bold">{{ employee.experience_years }} yrs</div>
+                    </div>
+                    <div class="col-4">
+                        <small class="text-muted">Risk Score</small>
+                        <div class="fw-bold text-{% if risk_score < 30 %}success{% elif risk_score < 60 %}warning{% else %}danger{% endif %}">
+                            {{ risk_score }}%
+                        </div>
+                    </div>
+                </div>
+                
+                <span class="badge bg-{% if risk_category == 'Low Risk' %}success{% elif risk_category == 'Medium Risk' %}warning{% else %}danger{% endif %} fs-6">
+                    {{ risk_category }}
+                </span>
+            </div>
+        </div>
+        
+        <!-- Contact Information -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-address-card me-2"></i>Information
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="mb-2">
+                    <small class="text-muted">Employee ID:</small>
+                    <span class="float-end fw-bold">{{ employee.employee_id }}</span>
+                </div>
+                <div class="mb-2">
+                    <small class="text-muted">Gender:</small>
+                    <span class="float-end">{{ employee.gender }}</span>
+                </div>
+                <div class="mb-2">
+                    <small class="text-muted">City:</small>
+                    <span class="float-end">{{ employee.city }}</span>
+                </div>
+                <div class="mb-2">
+                    <small class="text-muted">Marital Status:</small>
+                    <span class="float-end">{{ employee.marital_status }}</span>
+                </div>
+                <div class="mb-2">
+                    <small class="text-muted">Dependents:</small>
+                    <span class="float-end">{{ employee.dependents }}</span>
+                </div>
+                <div class="mb-0">
+                    <small class="text-muted">Education:</small>
+                    <span class="float-end">{{ employee.education_level }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Professional Details -->
+    <div class="col-lg-8">
+        <!-- Work Information -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-briefcase me-2"></i>Professional Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Department</label>
+                            <div class="fw-bold">{{ employee.department }}</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Designation</label>
+                            <div class="fw-bold">{{ employee.designation }}</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Experience</label>
+                            <div class="fw-bold">{{ employee.experience_years }} years</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Salary</label>
+                            <div class="fw-bold">PKR {{ employee.salary_pkr|floatformat:0 }}</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Promotion (Last 2 Years)</label>
+                            <div class="fw-bold">
+                                {% if employee.promotion_last_2_years %}
+                                    <span class="text-success">Yes</span>
+                                {% else %}
+                                    <span class="text-danger">No</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Commute Time</label>
+                            <div class="fw-bold">{{ employee.commute_time }} minutes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Performance Metrics -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-line me-2"></i>Performance Metrics
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Performance Rating</small>
+                            <small>{{ employee.performance_rating }}/5.0</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-{% if employee.performance_rating >= 4 %}success{% elif employee.performance_rating >= 3 %}warning{% else %}danger{% endif %}" 
+                                 style="width: {% widthratio employee.performance_rating 5 100 %}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Job Satisfaction</small>
+                            <small>{{ employee.job_satisfaction }}/5.0</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-{% if employee.job_satisfaction >= 4 %}success{% elif employee.job_satisfaction >= 3 %}warning{% else %}danger{% endif %}" 
+                                 style="width: {% widthratio employee.job_satisfaction 5 100 %}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Work-Life Balance</small>
+                            <small>{{ employee.work_life_balance }}/5.0</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-{% if employee.work_life_balance >= 4 %}success{% elif employee.work_life_balance >= 3 %}warning{% else %}danger{% endif %}" 
+                                 style="width: {% widthratio employee.work_life_balance 5 100 %}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Manager Rating</small>
+                            <small>{{ employee.manager_rating }}/5.0</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-{% if employee.manager_rating >= 4 %}success{% elif employee.manager_rating >= 3 %}warning{% else %}danger{% endif %}" 
+                                 style="width: {% widthratio employee.manager_rating 5 100 %}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Training Completion</small>
+                            <small>{{ employee.training_completion }}%</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-{% if employee.training_completion >= 80 %}success{% elif employee.training_completion >= 60 %}warning{% else %}danger{% endif %}" 
+                                 style="width: {{ employee.training_completion }}%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small>Overtime Hours/Month</small>
+                            <small>{{ employee.overtime_hours }} hrs</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-{% if employee.overtime_hours > 25 %}danger{% elif employee.overtime_hours > 15 %}warning{% else %}success{% endif %}" 
+                                 style="width: {% widthratio employee.overtime_hours 40 100 %}%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Prediction History -->
+        {% if predictions %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-history me-2"></i>Prediction History
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Prediction</th>
+                                <th>Confidence</th>
+                                <th>Model Version</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for prediction in predictions %}
+                            <tr>
+                                <td>{{ prediction.prediction_date|date:"M d, Y H:i" }}</td>
+                                <td>
+                                    <span class="badge bg-{% if prediction.predicted_attrition == 'Left' %}danger{% else %}success{% endif %}">
+                                        {{ prediction.predicted_attrition }}
+                                    </span>
+                                </td>
+                                <td>{{ prediction.confidence_score|floatformat:1 }}%</td>
+                                <td>{{ prediction.model_version }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Insights -->
+        {% if insights %}
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-lightbulb me-2"></i>AI Insights
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    {% for insight in insights %}
+                    <div class="list-group-item d-flex align-items-start">
+                        <i class="fas fa-info-circle text-info me-3 mt-1"></i>
+                        <span>{{ insight }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
